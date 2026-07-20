@@ -1,0 +1,71 @@
+[package]
+name = "ruxel"
+version = "0.1.0"
+edition = "2021"
+description = "Ruxel - A secure and high-performance RESTful API built with Salvo framework"
+authors = ["Ruxel Team"]
+license = "MIT"
+
+[dependencies]
+# Web 框架
+salvo = { version = "0.93", features = [
+    "anyhow",
+    "cors",
+    "force-https",
+    "logging",
+    "oapi",
+    "request-id",
+    "size-limiter",
+    "trailing-slash",
+] }
+
+# 异步运行时
+tokio = { version = "1", features = ["full"] }
+
+# JWT 支持
+jsonwebtoken = "9"
+
+# 序列化
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# 密码哈希 (等保要求：密码加密存储)
+argon2 = "0.5"
+
+# 时间处理
+time = { version = "0.3", features = ["serde"] }
+
+# 日志
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# 唯一标识
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# 并发集合 / 缓存
+dashmap = "6"
+
+# 数据库 (SQLx: PostgreSQL + MySQL 双支持)
+sqlx = { version = "0.8", features = [
+    "runtime-tokio",
+    "tls-rustls",
+    "postgres",
+    "mysql",
+    "migrate",
+    "uuid",
+    "chrono",
+] }
+
+# 错误处理
+anyhow = "1"
+thiserror = "2"
+
+# 密码随机生成 (盐值)
+rand = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

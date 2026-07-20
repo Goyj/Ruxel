@@ -1,0 +1,21 @@
+# ===== Rust =====
+/target/
+**/*.rs.bk
+*.pdb
+
+# ===== IDE / 编辑器 =====
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ===== 环境变量（避免泄露敏感信息） =====
+.env
+
+# ===== 日志 =====
+*.log
+
+# ===== CodeBuddy =====
+.codebuddy/
