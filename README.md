@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="logo.png" alt="Ruxel Logo" width="180" />
+</p>
+
 # Ruxel
 
 安全、高性能的 RESTful API 服务，基于 [Salvo](https://salvo.rs/) 框架构建。
