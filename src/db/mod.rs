@@ -113,8 +113,6 @@ async fn run_mysql_migrations(pool: &MySqlPool) -> Result<(), sqlx::Error> {
         "CREATE INDEX idx_users_role ON users(role)",
     ] {
         if let Err(e) = sqlx::query(idx_sql).execute(pool).await {
-            // MySQL < 8.0 不支持 CREATE INDEX IF NOT EXISTS，
-            // 若索引已存在（错误码 1061）则忽略，其他错误则向上传播
             if let Some(db_err) = e.as_database_error() {
                 if db_err.code().as_deref() == Some("1061") {
                     continue;

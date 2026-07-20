@@ -2,7 +2,7 @@ use crate::db::DbPool;
 use crate::error::AppError;
 use crate::models::{UpdateUserRequest, User, UserRole};
 
-/// 数据库用户仓库 — 替换原内存 UserStore
+/// 数据库用户仓库
 #[derive(Clone)]
 pub struct UserRepository {
     pool: DbPool,
